@@ -1,77 +1,67 @@
-[<img src="images/banner.png" width="100%" />](https://bodan.dev/)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-dark.svg"><img src="assets/graph-light.svg" width="100%" alt="Bogdan Mantaila builds AI, breaks it, ships it"></picture>
 
-<p align="center">
-  <a href="https://bodan.dev/" target="_blank">
-    🔗 Visit my website: <b>bodan.dev</b>
-  </a>
-</p>
+## I build AI features, and try to break them before your users do
 
-# 💫 About Me:
+Generative AI engineer, former QA lead, Claude Certified Architect.<br>
+Need AI in your product, a new app, or an unreliable AI fixed? Let's talk.
 
-🔭 I’m currently working on: AI-powered applications and production-ready LLM systems using Python, FastAPI, LangChain/LangGraph 🤖  
-👯 I’m looking to collaborate on: Practical AI tools, LLM-backed APIs, automation platforms, and open-source projects focused on real-world impact  
-🤝 I’m looking for help with: Advanced ML/LLM system design, evaluation, and scaling, always happy to learn from experienced practitioners  
-🌱 I’m currently exploring: End-to-end AI implementation: from prompt engineering and agent workflows to async processing, caching, and cloud deployment 🧠  
-💬 Ask me about: FastAPI-based AI APIs, LangChain/LangGraph, PydanticAI, Microsoft AutoGen, and background processing with Celery + Redis 🛠️  
-⚡ Fun fact: I started by automating small tasks. Now I build AI systems that automate entire workflows 😄  
+<a href="https://calendar.app.google/ash84tsKGEcbczAx5"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/call-dark.svg"><img src="assets/call-light.svg" height="40" alt="Schedule a call"></picture></a>&nbsp;
+<a href="https://www.bodan.dev/resume/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cv-dark.svg"><img src="assets/cv-light.svg" height="40" alt="See my CV"></picture></a>&nbsp;
+<a href="mailto:bogdan.mantaila@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/email-dark.svg"><img src="assets/email-light.svg" height="40" alt="Email me"></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/bogdan-mantaila/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-dark.svg"><img src="assets/linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>&nbsp;
+<a href="https://www.youtube.com/@bodanlabs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/youtube-dark.svg"><img src="assets/youtube-light.svg" height="40" alt="YouTube"></picture></a>
 
+```diff
+- AI that only works in the demo
++ AI that still works in production
+```
 
-# 🌐 Socials:
-[![Website](https://img.shields.io/badge/Website-000000.svg?logo=vercel&logoColor=white)](https://bodan.dev/)
-[![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)](https://youtube.com/@bodanlabs) 
-[![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?logo=TikTok&logoColor=white)](https://tiktok.com/@bodanlabs) 
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://facebook.com/bodanlabs) 
-[![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/bodanLabs) 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/bogdan-mantaila-870201230/) 
-[![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:bodanlabs@gmail.com) 
+### Recent work
 
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://revaliyo.com/"><img src="assets/revaliyo.jpg" alt="Revaliyo home page"></a><br><b><a href="https://revaliyo.com/">Revaliyo</a></b><br>A mobile app to swap or give away things you don't use, built with my team</td>
+<td width="33%" valign="top"><a href="https://kvbox.cloud/"><img src="assets/kvbox.jpg" alt="kvbox home page"></a><br><b><a href="https://kvbox.cloud/">kvbox</a></b><br>A cloud for apps and AI agents, built with my team</td>
+<td width="33%" valign="top"><a href="https://github.com/bodanLabs/RAGfolio"><img src="assets/ragfolio.jpg" alt="RAGfolio answering a question with its source"></a><br><b><a href="https://github.com/bodanLabs/RAGfolio">RAGfolio</a></b><br>Answers from your own documents, with the source shown</td>
+</tr>
+</table>
 
-# 💻 Tech Stack:
-### 🖥️ Frontend
-![React](https://img.shields.io/badge/React-20232a?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![NPM](https://img.shields.io/badge/NPM-CB3837?style=for-the-badge&logo=npm&logoColor=white)
+### What I can build
 
-### ⚙️ Backend
-![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Uvicorn](https://img.shields.io/badge/Uvicorn-111827?style=for-the-badge&logo=uvicorn&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="A map of what I build with. Mobile and web apps talk to a backend, which uses AI and data. Everything runs in the cloud and is tested."></picture>
 
-### 🤖 AI / LLM
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white)
-![RAG](https://img.shields.io/badge/RAG-Retrieval%20Augmented%20Generation-111827?style=for-the-badge)
-![PydanticAI](https://img.shields.io/badge/PydanticAI-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
-![AutoGen](https://img.shields.io/badge/AutoGen-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-000000?style=for-the-badge&logo=chromadb&logoColor=white)
-![OpenAI Embeddings](https://img.shields.io/badge/OpenAI%20Embeddings-412991?style=for-the-badge&logo=openai&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FE4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+<details>
+<summary>My career, as a commit history</summary>
+<br>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/commits-dark.svg"><img src="assets/commits-light.svg" width="100%" alt="April 2017: tests sensor data and software for autonomous driving at Veoneer, then Cognizant. June 2022: leads a QA team of more than 40 people. June 2023: finishes six years of freelance bots for clients. March 2026: Claude Certified Architect, Foundations. Now: building kvbox and Revaliyo with my team, and generative AI at Cognizant since June 2025."></picture>
 
-### ☁️ Cloud / Infra
-![Azure](https://img.shields.io/badge/Azure-0072C6?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/GoogleCloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
-![Heroku](https://img.shields.io/badge/Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)
+</details>
 
-### 🗄️ Databases
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4ea94b?style=for-the-badge&logo=mongodb&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-07405e?style=for-the-badge&logo=sqlite&logoColor=white)
+<details>
+<summary>Tools, as a list</summary>
+<br>
 
-### 🧰 Dev Tools
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Poetry](https://img.shields.io/badge/Poetry-60A5FA?style=for-the-badge&logo=poetry&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Jira](https://img.shields.io/badge/Jira-0A0FFF?style=for-the-badge&logo=jira&logoColor=white)
+**Mobile apps** (the app in someone's pocket): React Native, Expo, PWA, iOS, Android
+
+**Web apps** (what opens in the browser): React, Next.js, TypeScript, Tailwind CSS
+
+**Backend** (the code that does the work): Python, FastAPI, Flask, Node.js, Celery, Stripe
+
+**AI** (reads, reasons and answers): Claude, OpenAI, Azure OpenAI, Bedrock, LangGraph, MCP
+
+**Data** (where it looks things up): PostgreSQL, pgvector, Redis, MongoDB, Supabase
+
+**Cloud** (where it all runs): AWS Lambda, S3, DynamoDB, Textract, CDK, Azure, Docker, Vercel
+
+**Testing** (how I know it works): Pytest, Vitest, Playwright, Selenium, AI evals, GitHub Actions
+
+</details>
+
+<!-- videos:start --><!-- videos:end -->
+
+---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/open-dark.svg"><img src="assets/open-light.svg" height="32" align="middle" alt="Open"></picture> &nbsp;**[bodanLabs](https://www.bodan.dev/)** wants to merge 9 years of experience into `your-team:main`
+
+<a href="https://calendar.app.google/ash84tsKGEcbczAx5"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/merge-dark.svg"><img src="assets/merge-light.svg" height="40" alt="Merge pull request: schedule a call"></picture></a>
