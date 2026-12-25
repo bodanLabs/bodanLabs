@@ -58,7 +58,8 @@ Need AI in your product, a new app, or an unreliable AI fixed? Let's talk.
 
 </details>
 
-<!-- videos:start --><!-- videos:end -->
+<!-- videos:start -->
+<!-- videos:end -->
 
 ---
 
