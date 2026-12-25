@@ -3,7 +3,7 @@ import math
 from datetime import date, timedelta
 
 WORDS = ["BOGDAN", "MANTAILA", "BUILDS AI", "BREAKS IT", "SHIPS IT"]
-REST, TRAVEL, HOLD, STAGGER = 3.2, 1.0, 1.7, .55   # seconds
+REST, TRAVEL, HOLD, STAGGER = 4.5, 1.0, 1.7, .55   # seconds
 
 FONT = {
     "A": "01110 10001 10001 11111 10001 10001 10001", "B": "11110 10001 10001 11110 10001 10001 11110",
@@ -36,15 +36,13 @@ def cells(word, columns):
 
 def graph(theme, data):
     t = THEMES[theme]
-    days = [(date.fromisoformat(d), n) for d, n in data["days"]]
+    days = [(date.fromisoformat(d), n) for d, n, _ in data["days"]]
+    shade = {date.fromisoformat(d): lv for d, _, lv in data["days"]}  # the shade GitHub itself gives each day
     first = days[0][0] - timedelta(days=(days[0][0].weekday() + 1) % 7)
     spot = lambda d: ((d - first).days // 7, (d.weekday() + 1) % 7)
     columns = max(spot(d)[0] for d, _ in days) + 1
     words = [cells(w, columns) for w in WORDS]
     need = max(map(len, words))
-    active = sorted(n for _, n in days if n)
-    cut = [active[int(len(active) * q)] for q in (.45, .72, .9)] if active else [1, 1, 1]
-    level = lambda n: 0 if n == 0 else 1 + sum(n > c for c in cut)
     busiest = {d for d, _ in sorted(days, key=lambda x: -x[1])[:need]}
 
     total = REST + len(words) * (TRAVEL + STAGGER + HOLD) + TRAVEL + STAGGER
@@ -54,12 +52,12 @@ def graph(theme, data):
         f'<rect x="{X0 + c[0] * STEP:.1f}" y="{Y0 + c[1] * STEP:.1f}" width="{CELL}" height="{CELL}" rx="2.5" fill="{fill}" {extra}>{inner}</rect>')
 
     grid = "".join(rect(spot(d), t["levels"][0]) for d, _ in days)
-    still = "".join(rect(spot(d), t["levels"][level(n)]) for d, n in days if n)
-    quiet = "".join(rect(spot(d), t["levels"][level(n)]) for d, n in days if n and d not in busiest)
+    still = "".join(rect(spot(d), t["levels"][shade[d]]) for d, n in days if n)
+    quiet = "".join(rect(spot(d), t["levels"][shade[d]]) for d, n in days if n and d not in busiest)
     quiet = (f'<g>{quiet}<animate attributeName="opacity" dur="{total:.2f}s" repeatCount="indefinite" '
              f'keyTimes="0;{k(REST)};{k(REST + 1)};{k(total - 1)};1" values="1;1;0;0;1"/></g>')
 
-    movers = sorted((spot(d), level(n)) for d, n in days if d in busiest)
+    movers = sorted((spot(d), shade[d]) for d, n in days if d in busiest)
     stops = [[] for _ in movers]
     for word in words:
         keep = [round(i * (len(movers) - 1) / (len(word) - 1)) for i in range(len(word))] if len(word) < len(movers) else range(len(movers))
@@ -97,12 +95,12 @@ def graph(theme, data):
             inner += f'<animate attributeName="opacity" {common} values="{";".join(map(str, show))}"/>'
         flying.append(rect(home, green, inner))
 
-    labels, month = "", None
-    for w in range(columns - 2):
-        d = first + timedelta(weeks=w)
-        if d.month != month and (w or d.day <= 7):
-            labels += f'<text x="{X0 + w * STEP:.1f}" y="46" font-size="12" fill="{t["fg"]}">{d:%b}</text>'
-        month = d.month
+    # Like GitHub: a month is named at its first full week, if it has at least two columns
+    months = [(first + timedelta(weeks=w)).month for w in range(columns)]
+    starts = [w for w in range(columns) if w == 0 or months[w] != months[w - 1]]
+    labels = "".join(
+        f'<text x="{X0 + w * STEP:.1f}" y="46" font-size="12" fill="{t["fg"]}">{first + timedelta(weeks=w):%b}</text>'
+        for w, end in zip(starts, starts[1:] + [columns]) if end - w >= 2)
     for r, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         labels += f'<text x="0" y="{Y0 + r * STEP + 10:.1f}" font-size="12" fill="{t["fg"]}">{name}</text>'
     lx = X0 + columns * STEP - 5 * 16 - 38

@@ -3,12 +3,12 @@
 Runs daily in GitHub Actions. If a source is down, the last good version stays in place.
 """
 import json
-import os
 import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 from graph import graph
@@ -33,17 +33,41 @@ def fetch(url, data=None, headers=None):
             time.sleep(3 * (attempt + 1))
 
 
+class Calendar(HTMLParser):
+    """Reads the public contribution calendar: one cell per day, and a tooltip with its count."""
+
+    def __init__(self):
+        super().__init__()
+        self.cells, self.tips, self.tip = {}, {}, None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "td" and a.get("data-date"):
+            self.cells[a["id"]] = (a["data-date"], int(a["data-level"]))
+        elif tag == "tool-tip":
+            self.tip = a.get("for")
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip":
+            self.tip = None
+
+    def handle_data(self, text):
+        if self.tip and text.strip():
+            self.tips[self.tip] = text.strip()
+
+
 def pull_contributions():
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token:
-        return
-    q = ("query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions "
-         "weeks{contributionDays{date contributionCount}}}}}}")
-    body = json.dumps({"query": q, "variables": {"u": USER}}).encode()
-    res = json.loads(fetch("https://api.github.com/graphql", body, {"Authorization": f"bearer {token}"}))
-    cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    days = [[d["date"], d["contributionCount"]] for w in cal["weeks"] for d in w["contributionDays"]]
-    DATA.write_text(json.dumps({"total": cal["totalContributions"], "days": days}))
+    # The public page, not the API: the workflow's token misses some of the contributions people see on the profile
+    page = Calendar()
+    page.feed(fetch(f"https://github.com/users/{USER}/contributions").decode())
+    days = []
+    for key, (day, level) in page.cells.items():
+        count = re.match(r"(No|[\d,]+) contribution", page.tips[key])[1]
+        days.append([day, 0 if count == "No" else int(count.replace(",", "")), level])
+    days.sort()
+    if len(days) < 360 or any((n == 0) != (lv == 0) for _, n, lv in days):
+        raise ValueError(f"unexpected calendar with {len(days)} days")
+    DATA.write_text(json.dumps({"total": sum(n for _, n, _ in days), "days": days}))
 
 
 def pull_videos():

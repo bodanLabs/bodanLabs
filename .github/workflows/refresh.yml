@@ -23,8 +23,6 @@ jobs:
         with:
           python-version: "3.13"
       - run: python scripts/update.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if something changed
         run: |
           git add README.md assets scripts/data
