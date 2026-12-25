@@ -42,19 +42,19 @@ Need AI in your product, a new app, or an unreliable AI fixed? Let's talk.
 <summary>Tools, as a list</summary>
 <br>
 
-**Mobile apps** (the app in someone's pocket): React Native, Expo, PWA, iOS, Android
+**Mobile apps** (the app in someone's pocket): React Native, Expo, iOS, Android
 
-**Web apps** (what opens in the browser): React, Next.js, TypeScript, Tailwind CSS
+**Web apps** (what opens in the browser): React, Next.js, TypeScript, Tailwind CSS, PWA
 
-**Backend** (the code that does the work): Python, FastAPI, Flask, Node.js, Celery, Stripe
+**Backend** (the code that does the work): Python, FastAPI, Flask, Node.js, Celery, SQLAlchemy, GraphQL
 
-**AI** (reads, reasons and answers): Claude, OpenAI, Azure OpenAI, Bedrock, LangGraph, MCP
+**AI** (reads, reasons and answers): Claude, OpenAI, MCP, Azure OpenAI, Bedrock, LangChain, LangGraph, Amazon Textract
 
-**Data** (where it looks things up): PostgreSQL, pgvector, Redis, MongoDB, Supabase
+**Data** (where it looks things up): PostgreSQL, pgvector, Redis, MongoDB, DynamoDB, Supabase
 
-**Cloud** (where it all runs): AWS Lambda, S3, DynamoDB, Textract, CDK, Azure, Docker, Vercel
+**Cloud** (where it all runs): AWS Lambda, S3, CDK, Azure, Docker, Vercel, GitHub Actions
 
-**Testing** (how I know it works): Pytest, Vitest, Playwright, Selenium, AI evals, GitHub Actions
+**Testing** (how I know it works): Pytest, Vitest, Playwright, Selenium, AI evals
 
 </details>
 
